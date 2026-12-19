@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Crusaders Paintball · Greenville, SC</title>
+<meta name="description" content="Crusaders: a new 5-man tournament paintball team from Greenville, South Carolina, competing in NGXL Season 5 Division 5 in 2027.">
+<meta property="og:title" content="Crusaders Paintball">
+<meta property="og:description" content="5-man tournament paintball from Greenville, SC. NGXL Season 5, Division 5, 2027.">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0b0b;--surface:#151515;--line:#2a2a2a;--ink:#f0f0f0;--muted:#9a9a9a;--accent:#ffffff;
+  --f-display:"Oswald","Arial Narrow",Arial,sans-serif;--f-body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--f-body);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+h1,h2,h3{font-family:var(--f-display);font-weight:600;text-transform:uppercase;letter-spacing:.06em;line-height:1.05;margin:0}
+h2{font-size:clamp(28px,5vw,40px);margin-bottom:22px}
+.kicker{font-family:var(--f-display);font-weight:500;text-transform:uppercase;letter-spacing:.22em;font-size:13px;color:var(--muted)}
+section{padding:72px 0;border-top:1px solid var(--line)}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:10;background:rgba(11,11,11,.88);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:20px;height:58px}
+.brand{font-family:var(--f-display);font-weight:600;letter-spacing:.28em;font-size:18px;text-decoration:none;margin-right:auto}
+.top nav{display:flex;gap:20px}
+.top nav a{font-family:var(--f-display);text-transform:uppercase;letter-spacing:.14em;font-size:13px;color:var(--muted);text-decoration:none}
+.top nav a:hover{color:var(--ink)}
+.top .cta{font-family:var(--f-display);text-transform:uppercase;letter-spacing:.14em;font-size:13px;text-decoration:none;background:var(--ink);color:#000;padding:8px 14px;border-radius:6px}
+@media (max-width:700px){.top nav{display:none}}
+
+/* hero */
+.hero{position:relative;min-height:min(88vh,760px);display:flex;align-items:flex-end;overflow:hidden;border-top:0;padding:0}
+.hero .bg{position:absolute;inset:0;background:#000 center/cover no-repeat;opacity:.45;transition:opacity 1.5s}
+.hero .bg.none{background:radial-gradient(ellipse at 70% 30%,#2a2a2a 0%,#0b0b0b 65%)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,11,.15) 0%,rgba(11,11,11,.6) 55%,var(--bg) 100%)}
+.hero .wrap{position:relative;z-index:1;padding-bottom:64px;width:100%}
+.hero h1{font-size:clamp(56px,14vw,148px);letter-spacing:.14em;margin:10px 0 14px -.04em}
+.hero p{font-size:clamp(18px,2.6vw,22px);max-width:640px;color:#d6d6d6;margin:0 0 28px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{font-family:var(--f-display);text-transform:uppercase;letter-spacing:.14em;font-size:15px;text-decoration:none;padding:14px 22px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:#000;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:disabled{opacity:.5;cursor:default}
+
+/* facts */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:34px}
+.fact{background:var(--surface);padding:20px}
+.fact b{display:block;font-family:var(--f-display);font-size:30px;letter-spacing:.04em}
+.fact span{color:var(--muted);font-size:15px}
+
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+@media (max-width:800px){.cols{grid-template-columns:1fr}}
+.lead{font-size:20px;color:#e4e4e4;margin-top:0}
+ul.goals{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:12px}
+ul.goals li{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--ink);border-radius:8px;padding:14px 16px}
+ul.goals b{font-family:var(--f-display);text-transform:uppercase;letter-spacing:.08em;display:block;font-weight:500}
+
+/* schedule */
+.sched{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.ev{display:grid;grid-template-columns:96px 1fr auto;gap:18px;align-items:center;padding:16px 20px;background:var(--surface);border-top:1px solid var(--line)}
+.ev:first-child{border-top:0}
+.ev .d{font-family:var(--f-display);text-transform:uppercase;line-height:1}
+.ev .d small{display:block;font-size:13px;letter-spacing:.16em;color:var(--muted)}
+.ev .d b{font-size:30px;font-weight:600}
+.ev .t{font-family:var(--f-display);font-size:20px;letter-spacing:.04em;text-transform:uppercase}
+.ev .w{color:var(--muted);font-size:15px}
+.ev .tag{font-family:var(--f-display);font-size:12px;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:4px 10px;color:#cfcfcf;white-space:nowrap}
+.ev.past{opacity:.5}
+@media (max-width:560px){.ev{grid-template-columns:70px 1fr}.ev .tag{display:none}.ev .d b{font-size:24px}}
+
+/* photos */
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+.gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;display:block;background:var(--surface)}
+
+/* partner */
+.helps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:0 0 8px}
+.help{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px}
+.help b{font-family:var(--f-display);text-transform:uppercase;letter-spacing:.08em;font-weight:500;display:block;margin-bottom:4px}
+.help span{color:var(--muted);font-size:15px}
+
+/* form */
+form{display:grid;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:560px){.two{grid-template-columns:1fr}}
+label{display:flex;flex-direction:column;gap:6px;font-family:var(--f-display);text-transform:uppercase;letter-spacing:.12em;font-size:12px;color:var(--muted)}
+input,textarea{font:inherit;font-size:16px;color:var(--ink);background:#0d0d0d;border:1px solid var(--line);border-radius:8px;padding:12px 14px;text-transform:none;letter-spacing:0}
+input:focus,textarea:focus{outline:2px solid var(--ink);outline-offset:1px}
+textarea{min-height:130px;resize:vertical}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.msg{font-size:15px;min-height:1.4em}
+.msg.ok{color:#9be29b}.msg.err{color:#ff9b9b}
+
+footer{border-top:1px solid var(--line);padding:30px 0 calc(30px + env(safe-area-inset-bottom,0px));color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.muted{color:var(--muted)}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <a class="brand" href="#">CRUSADERS</a>
+  <nav><a href="#about">About</a><a href="#schedule">2027 Schedule</a><a href="#photos" id="navPhotos" hidden>Photos</a><a href="#partner">Partner</a></nav>
+  <a class="cta" href="#contact">Sponsor us</a>
+</div></header>
+
+<section class="hero">
+  <div class="bg none" id="heroBg"></div>
+  <div class="wrap">
+    <div class="kicker">5-man tournament paintball &nbsp;·&nbsp; Greenville, SC</div>
+    <h1>Crusaders</h1>
+    <p>A new competitive team from the Upstate, playing every event of NGXL Season 5 in Division 5 in 2027.</p>
+    <div class="btns"><a class="btn" href="#contact">Become a sponsor</a><a class="btn ghost" href="#schedule">See the 2027 schedule</a></div>
+  </div>
+</section>
+
+<section id="about"><div class="wrap">
+  <div class="kicker">About the team</div>
+  <h2>Built in Greenville. Built to compete.</h2>
+  <div class="cols">
+    <div>
+      <p class="lead">Crusaders is a 5-man tournament paintball team formed in late 2026 in Greenville, South Carolina.</p>
+      <p class="muted">We play the NGXL tournament series at Bear Ridge Paintball in Jasper, Georgia, and pick up other 5-man events in the region when the NGXL is off.</p>
+    </div>
+    <div>
+      <h3 style="font-size:20px;margin-bottom:14px">2027 season goals</h3>
+      <ul class="goals">
+        <li><b>Play every NGXL event</b>All five episodes of Season 5 in Division 5.</li>
+        <li><b>Stay sharp all year</b>Fill the gaps with the nearest 5-man and 3-man events, so we never go a month without competing.</li>
+        <li><b>Grow the team and the sport</b>Build a lasting Upstate team and represent Greenville at every field we visit.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="facts">
+    <div class="fact"><b>D5</b><span>NGXL Division 5, 5-man</span></div>
+    <div class="fact"><b id="factEvents">8</b><span>tournaments on the 2027 calendar</span></div>
+    <div class="fact"><b>3</b><span>states: SC, NC and GA</span></div>
+    <div class="fact"><b>2027</b><span>first full season</span></div>
+  </div>
+</div></section>
+
+<section id="schedule"><div class="wrap">
+  <div class="kicker">Where you'll see us</div>
+  <h2>2027 Schedule</h2>
+  <div class="sched" id="sched"><div class="ev"><div class="w">Loading the schedule…</div></div></div>
+</div></section>
+
+<section id="photos" hidden><div class="wrap">
+  <div class="kicker">On the field</div>
+  <h2>Photos</h2>
+  <div class="gallery" id="gallery"></div>
+</div></section>
+
+<section id="partner"><div class="wrap">
+  <div class="kicker">Partner with us</div>
+  <h2>Help put Crusaders on the field</h2>
+  <p class="lead" style="max-width:760px">Tournament paintball runs on paint, entry fees and gear. Every sponsor, big or small, goes straight into getting the team to the next event.</p>
+  <div class="helps">
+    <div class="help"><b>Paint</b><span>The biggest cost of every tournament weekend.</span></div>
+    <div class="help"><b>Entry fees</b><span>NGXL and regional 5-man event entries.</span></div>
+    <div class="help"><b>Gear & jerseys</b><span>Markers, pods, pads and team jerseys.</span></div>
+    <div class="help"><b>Travel</b><span>Getting the team to Georgia and the Carolinas.</span></div>
+  </div>
+</div></section>
+
+<section id="contact"><div class="wrap cols">
+  <div>
+    <div class="kicker">Get in touch</div>
+    <h2>Sponsor the Crusaders</h2>
+    <p class="muted">Tell us a little about your business and how you'd like to help. The team captain will get back to you directly.</p>
+  </div>
+  <form id="form" novalidate>
+    <div class="two">
+      <label>Your name<input id="fName" maxlength="80" autocomplete="name" required></label>
+      <label>Business<input id="fCompany" maxlength="120" autocomplete="organization"></label>
+    </div>
+    <div class="two">
+      <label>Email<input id="fEmail" type="email" maxlength="160" autocomplete="email" required></label>
+      <label>Phone (optional)<input id="fPhone" type="tel" maxlength="30" autocomplete="tel"></label>
+    </div>
+    <label>Message<textarea id="fMsg" maxlength="3000" required placeholder="How you'd like to help, questions, anything."></textarea></label>
+    <label class="hp" aria-hidden="true">Website<input id="fSite" tabindex="-1" autocomplete="off"></label>
+    <div class="btns" style="align-items:center"><button class="btn" id="fBtn" type="submit">Send</button><span class="msg" id="fMsgOut" role="status"></span></div>
+  </form>
+</div></section>
+
+<footer><div class="wrap"><span>© <span id="yr">2027</span> Crusaders Paintball · Greenville, South Carolina</span><a href="#">Back to top</a></div></footer>
+
+<script>
+(function () {
+  // Public site: reads only the two public functions and writes only new sponsor messages. Everything else is locked by the database.
+  var URL = "https://vqxazkxhxdvmdggykeqn.supabase.co";
+  var KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZxeGF6a3hoeGR2bWRnZ3lrZXFuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU0NDg4NTUsImV4cCI6MjExMTAyNDg1NX0.tyVH-xNxVR6Pk7XZVprgC5pp3IZAKcat9dZfqerr388";
+  var H = { apikey: KEY, Authorization: "Bearer " + KEY, "Content-Type": "application/json" };
+  var $ = function (s) { return document.querySelector(s); };
+  var MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  $("#yr").textContent = new Date().getFullYear() < 2027 ? 2027 : new Date().getFullYear();
+  function rpc(name) { return fetch(URL + "/rest/v1/rpc/" + name, { method: "POST", headers: H, body: "{}" }).then(function (r) { if (!r.ok) throw r; return r.json(); }); }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function series(t) { return /^NGXL/i.test(t) ? "NGXL · 5-man" : /^AXL/i.test(t) ? "AXL · 5-man" : /3-?man|C3XL/i.test(t) ? "3-man" : "Tournament"; }
+
+  rpc("public_schedule").then(function (rows) {
+    var today = new Date(); today.setHours(0, 0, 0, 0);
+    var yr = rows.filter(function (r) { return r.date.slice(0, 4) === "2027"; });
+    if (yr.length) $("#factEvents").textContent = yr.length;
+    $("#sched").innerHTML = rows.length ? rows.map(function (r) {
+      var p = r.date.split("-"), d = new Date(+p[0], +p[1] - 1, +p[2]);
+      var two = /^NGXL/i.test(r.title), end = new Date(d); end.setDate(d.getDate() + 1);
+      var day = two ? d.getDate() + "–" + end.getDate() : d.getDate();
+      return '<div class="ev' + (d < today ? " past" : "") + '"><div class="d"><small>' + MON[d.getMonth()] + " " + d.getFullYear() + "</small><b>" + day + "</b></div>" +
+        '<div><div class="t">' + esc(r.title) + '</div><div class="w">' + esc([r.venue, r.city].filter(Boolean).join(" · ")) + "</div></div>" +
+        '<span class="tag">' + series(r.title) + "</span></div>";
+    }).join("") : '<div class="ev"><div class="w">The 2027 schedule is coming soon.</div></div>';
+  }).catch(function () { $("#sched").innerHTML = '<div class="ev"><div class="w">The schedule couldn\'t load. Try refreshing the page.</div></div>'; });
+
+  rpc("site_photos").then(function (rows) {
+    if (!rows.length) return;
+    var src = function (r) { return URL + "/storage/v1/object/public/site-photos/" + r.id + ".jpg"; };
+    $("#gallery").innerHTML = rows.map(function (r) { return '<img loading="lazy" alt="Crusaders on the field" src="' + src(r) + '">'; }).join("");
+    $("#photos").hidden = false; $("#navPhotos").hidden = false;
+    var bg = $("#heroBg"), i = 0;
+    var show = function () { var u = src(rows[i++ % rows.length]), im = new Image(); im.onload = function () { bg.classList.remove("none"); bg.style.backgroundImage = 'url("' + u + '")'; }; im.src = u; };
+    show(); if (rows.length > 1) setInterval(show, 7000);
+  }).catch(function () {});
+
+  $("#form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var out = $("#fMsgOut"), btn = $("#fBtn");
+    var v = { name: $("#fName").value.trim(), company: $("#fCompany").value.trim() || null, email: $("#fEmail").value.trim(),
+              phone: $("#fPhone").value.trim() || null, message: $("#fMsg").value.trim() };
+    out.className = "msg";
+    if ($("#fSite").value) { out.textContent = "Thanks! We'll be in touch."; out.className = "msg ok"; return; }   // bot trap
+    if (!v.name || !v.message || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.email)) { out.textContent = "Please add your name, a valid email and a message."; out.className = "msg err"; return; }
+    btn.disabled = true; out.textContent = "Sending…";
+    fetch(URL + "/rest/v1/sponsor_inquiries", { method: "POST", headers: Object.assign({ Prefer: "return=minimal" }, H), body: JSON.stringify(v) })
+      .then(function (r) {
+        if (!r.ok) throw r;
+        $("#form").reset(); out.textContent = "Thanks! The team captain will get back to you soon."; out.className = "msg ok";
+      })
+      .catch(function () { out.textContent = "That didn't send. Please try again in a minute."; out.className = "msg err"; })
+      .then(function () { btn.disabled = false; });
+  });
+})();
+</script>
+</body>
+</html>
