@@ -222,9 +222,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     var src = function (r) { return URL + "/storage/v1/object/public/site-photos/" + r.id + ".jpg"; };
     $("#gallery").innerHTML = rows.map(function (r) { return '<img loading="lazy" alt="Crusaders on the field" src="' + src(r) + '">'; }).join("");
     $("#photos").hidden = false; $("#navPhotos").hidden = false;
+    // banner only uses photos sharp enough to fill it: at least 1000px wide and wider than tall (small ones stay in the gallery)
+    var big = rows.filter(function (r) { return r.width >= 1000 && r.width > r.height; });
+    if (!big.length) return;
     var bg = $("#heroBg"), i = 0;
-    var show = function () { var u = src(rows[i++ % rows.length]), im = new Image(); im.onload = function () { bg.classList.remove("none"); bg.style.backgroundImage = 'url("' + u + '")'; }; im.src = u; };
-    show(); if (rows.length > 1) setInterval(show, 7000);
+    var show = function () { var u = src(big[i++ % big.length]), im = new Image(); im.onload = function () { bg.classList.remove("none"); bg.style.backgroundImage = 'url("' + u + '")'; }; im.src = u; };
+    show(); if (big.length > 1) setInterval(show, 7000);
   }).catch(function () {});
 
   $("#form").addEventListener("submit", function (e) {
